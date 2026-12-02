@@ -7,7 +7,9 @@ export const metadata: Metadata = {
   title: 'Politique de confidentialité',
   description:
     'Politique de confidentialité et traitement des données personnelles — CITA La Réunion (SCITA).',
-  robots: { index: false, follow: false },
+  // follow: true pour que les robots suivent le lien de retour vers l'accueil.
+  robots: { index: false, follow: true },
+  alternates: { canonical: '/confidentialite' },
 }
 
 export default function Confidentialite() {
