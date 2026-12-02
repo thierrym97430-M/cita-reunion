@@ -79,12 +79,20 @@ export function readConsent(): ConsentChoice | null {
 /** Mémorise le choix et le transmet à Google via gtag('consent','update'). */
 export function saveConsent(choice: ConsentChoice) {
   try {
-    const stored: StoredConsent = { ...choice, v: CONSENT_VERSION, t: Date.now() };
+    const stored: StoredConsent = {
+      ...choice,
+      v: CONSENT_VERSION,
+      t: Date.now(),
+    };
     localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(stored));
   } catch {
     /* stockage indisponible (navigation privée) : le choix vaut pour la page */
   }
   gtag("consent", "update", toConsentState(choice));
+  // GTM ne relance pas une balise bloquée faute d'accord : sans ce signal, la
+  // page sur laquelle le visiteur accepte ne serait jamais mesurée. L'événement
+  // ne porte aucune donnée ; les balises restent soumises à leur consentement.
+  pushEvent("cita_consent_update", {});
 }
 
 /* ── dataLayer ────────────────────────────────────────────── */
@@ -106,7 +114,9 @@ function pushEvent(event: string, params: Record<string, string>) {
 }
 
 /** Territoire déduit du code postal. Le code postal lui-même n'est pas envoyé. */
-export function territoryFromPostalCode(codePostal: string): string | undefined {
+export function territoryFromPostalCode(
+  codePostal: string,
+): string | undefined {
   if (/^974\d{2}$/.test(codePostal)) return "reunion";
   if (/^976\d{2}$/.test(codePostal)) return "mayotte";
   return undefined;
@@ -135,8 +145,8 @@ const AGENCY_BY_NUMBER: Record<string, string> = Object.fromEntries(
           ? "sud"
           : agence.slug;
       return [bureau.telHref, agency];
-    })
-  )
+    }),
+  ),
 );
 
 /** Clic sur un lien tel: — le numéro est celui de l'agence, pas du visiteur. */
