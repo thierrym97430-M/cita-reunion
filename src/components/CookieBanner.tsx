@@ -97,7 +97,8 @@ export default function CookieBanner() {
       </div>
       <p className="text-[13px] text-g700 leading-[1.65] mt-2">
         Avec votre accord, nous utilisons des cookies pour mesurer la fréquentation du
-        site (Google Analytics) et l&apos;efficacité de nos publicités (Google Ads).
+        site (Google Analytics) et l&apos;efficacité de nos publicités (Google Ads,
+        Meta pour Facebook et Instagram).
         Rien n&apos;est déposé sans votre accord.{" "}
         <Link href="/confidentialite#cookies" className="text-navy underline">
           En savoir plus
@@ -120,7 +121,7 @@ export default function CookieBanner() {
           />
           <Toggle
             label="Publicité"
-            description="Google Ads : mesure des campagnes et annonces personnalisées."
+            description="Google Ads et Meta (Facebook, Instagram) : mesure des campagnes et annonces personnalisées."
             checked={choice.ads}
             onChange={(v) => setChoice((c) => ({ ...c, ads: v }))}
           />
