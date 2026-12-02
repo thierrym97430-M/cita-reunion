@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AGENCE_PAR_DEFAUT, type Agence } from "@/lib/agences";
+import CookieSettingsLink from "@/components/CookieSettingsLink";
+import { getGtmId } from "@/lib/tracking";
 
 /**
  * Sans `agence` : le pied de page historique du site La Réunion.
@@ -52,7 +54,7 @@ export default function Footer({ agence }: { agence?: Agence }) {
             citagroupe.com
           </a>
         </div>
-        <ul className="flex gap-5 list-none">
+        <ul className="flex gap-5 list-none flex-wrap">
           <li>
             <Link
               href={lienParrainage}
@@ -87,6 +89,11 @@ export default function Footer({ agence }: { agence?: Agence }) {
               Confidentialité
             </Link>
           </li>
+          {getGtmId() && (
+            <li>
+              <CookieSettingsLink className="text-[12px] text-white/45 bg-transparent border-none p-0 cursor-pointer transition-colors hover:text-white/80" />
+            </li>
+          )}
         </ul>
       </div>
     </footer>
