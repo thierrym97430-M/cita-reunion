@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import MarquageCertification from "./MarquageCertification";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -165,31 +166,8 @@ export default function Faq() {
                               {f.a}
                               {f.hasCert && (
                                 <div className="mt-4">
-                                  <div className="mb-4 flex flex-wrap items-center gap-4">
-                                    <Image
-                                      src="/images/logo-nf-service-apsad.png"
-                                      alt="NF Service et APSAD"
-                                      width={142}
-                                      height={38}
-                                      className="bg-white"
-                                    />
-                                    <p className="text-g400 text-[12px] leading-[1.6] max-w-[420px]">
-                                      Certificat n° 274/25/367-82, service
-                                      d&apos;installation et de maintenance de
-                                      systèmes de vidéosurveillance, délivré par
-                                      AFNOR Certification et CNPP Cert. à CITA
-                                      Réunion (Saint-Denis). Référentiel NF 367
-                                      – I80, consultable sur{" "}
-                                      <a
-                                        href="https://www.cnpp.com"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="underline"
-                                      >
-                                        cnpp.com
-                                      </a>
-                                      .
-                                    </p>
+                                  <div className="mb-4 max-w-[520px]">
+                                    <MarquageCertification />
                                   </div>
                                   <button
                                     onClick={() => setLightboxOpen(true)}
