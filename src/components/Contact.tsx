@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema, type ContactFormData } from "@/lib/schema";
 import { Reveal } from "@/lib/motion";
+import { trackGenerateLead } from "@/lib/tracking";
 
 const projectTypes = [
   "Vidéosurveillance",
@@ -34,6 +35,8 @@ export default function Contact() {
       });
       if (!res.ok) throw new Error();
       setStatus("success");
+      // dataLayer : type de projet + territoire uniquement, jamais d'identité
+      trackGenerateLead(data.typeProjet, data.codePostal);
       reset();
     } catch {
       setStatus("error");

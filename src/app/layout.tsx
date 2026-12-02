@@ -3,6 +3,10 @@ import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import JsPret from "@/components/JsPret";
+import { GoogleTagManager } from "@next/third-parties/google";
+import CookieBanner from "@/components/CookieBanner";
+import PhoneClickTracker from "@/components/PhoneClickTracker";
+import { consentDefaultScript, getGtmId } from "@/lib/tracking";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -170,8 +174,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Sans NEXT_PUBLIC_GTM_ID : ni GTM, ni bandeau cookies.
+  const gtmId = getGtmId();
+
   return (
     <html lang="fr">
+      {gtmId && (
+        <head>
+          {/* Consent Mode v2 — doit s'exécuter avant GTM (contenu statique) */}
+          <script
+            id="consent-default"
+            dangerouslySetInnerHTML={{ __html: consentDefaultScript }}
+          />
+        </head>
+      )}
+      {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body
         className={`${bricolage.variable} ${dmSans.variable} font-body antialiased`}
       >
@@ -186,6 +203,8 @@ export default function RootLayout({
           </div>
         </noscript>
         <LenisProvider>{children}</LenisProvider>
+        <PhoneClickTracker />
+        {gtmId && <CookieBanner />}
       </body>
     </html>
   );

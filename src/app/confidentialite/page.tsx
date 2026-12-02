@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import CookieSettingsLink from '@/components/CookieSettingsLink'
+import { getGtmId } from '@/lib/tracking'
 
 export const metadata: Metadata = {
   title: 'Politique de confidentialité',
@@ -26,7 +28,7 @@ export default function Confidentialite() {
           Politique de confidentialit&eacute;
         </h1>
         <p className="text-gray-500 text-sm mb-12 pb-8 border-b border-white/10">
-          Derni&egrave;re mise &agrave; jour : mars 2026 — Conforme au RGPD et &agrave; la loi
+          Derni&egrave;re mise &agrave; jour : novembre 2026 — Conforme au RGPD et &agrave; la loi
           Informatique et Libert&eacute;s.
         </p>
 
@@ -96,7 +98,9 @@ export default function Confidentialite() {
             Les donn&eacute;es collect&eacute;es ont pour unique finalit&eacute; de traiter votre demande
             de devis, de vous recontacter dans les meilleurs d&eacute;lais et d&apos;organiser
             une visite technique gratuite. Elles ne sont utilis&eacute;es &agrave; aucune autre fin
-            commerciale, publicitaire ou de profilage.
+            commerciale, publicitaire ou de profilage. Les donn&eacute;es saisies dans le
+            formulaire (nom, email, t&eacute;l&eacute;phone, adresse) ne sont jamais transmises &agrave;
+            Google&nbsp;: voir la section &laquo;&nbsp;Cookies et mesure d&apos;audience&nbsp;&raquo;.
           </p>
         </section>
 
@@ -183,6 +187,70 @@ export default function Confidentialite() {
             appropri&eacute;es pour prot&eacute;ger vos donn&eacute;es contre toute perte, acc&egrave;s non
             autoris&eacute; ou divulgation : chiffrement HTTPS, h&eacute;bergement sur
             l&apos;infrastructure s&eacute;curis&eacute;e de Vercel Inc., acc&egrave;s restreint aux donn&eacute;es.
+          </p>
+        </section>
+
+        <section className="mb-12 scroll-mt-24" id="cookies">
+          <h2 className="text-lg font-bold text-white mb-5 flex items-center gap-3">
+            <span className="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center text-xs font-black shrink-0">9</span>
+            Cookies et mesure d&apos;audience
+          </h2>
+          <p className="text-gray-300 text-sm leading-relaxed mb-4">
+            Avec votre accord, ce site utilise des cookies et traceurs d&eacute;pos&eacute;s par
+            Google, charg&eacute;s au moyen de Google Tag Manager. Aucun de ces cookies n&apos;est
+            d&eacute;pos&eacute; tant que vous n&apos;avez pas accept&eacute; la finalit&eacute; correspondante
+            (Google Consent Mode v2&nbsp;: tout est refus&eacute; par d&eacute;faut).
+          </p>
+          <div className="bg-white/[.03] border border-white/[.08] rounded-xl overflow-hidden mb-4">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-white/[.08]">
+                  <th className="text-left px-5 py-3 text-white font-semibold">Service</th>
+                  <th className="text-left px-5 py-3 text-white font-semibold">Finalit&eacute;</th>
+                  <th className="text-left px-5 py-3 text-white font-semibold">Base l&eacute;gale</th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-300">
+                {[
+                  ['Google Analytics', 'Mesure d\'audience : pages consultées, parcours, origine des visites, demandes de devis et clics sur nos numéros de téléphone', 'Consentement'],
+                  ['Google Ads',       'Mesure de l\'efficacité de nos campagnes publicitaires et, le cas échéant, annonces personnalisées', 'Consentement'],
+                  ['Choix cookies',    'Mémorisation de votre choix dans votre navigateur (stockage local, 6 mois)', 'Strictement nécessaire'],
+                ].map(([service, finalite, base], i) => (
+                  <tr key={i} className="border-b border-white/[.05] last:border-0">
+                    <td className="px-5 py-3 whitespace-nowrap">{service}</td>
+                    <td className="px-5 py-3 text-gray-400">{finalite}</td>
+                    <td className="px-5 py-3 text-gray-400">{base}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-gray-300 text-sm leading-relaxed mb-4">
+            Les &eacute;v&eacute;nements transmis &agrave; ces services ne contiennent aucune donn&eacute;e
+            d&apos;identit&eacute;&nbsp;: lors d&apos;une demande de devis, seuls le type de projet et le
+            territoire (La R&eacute;union ou Mayotte) sont communiqu&eacute;s&nbsp;; lors d&apos;un clic
+            sur un num&eacute;ro de t&eacute;l&eacute;phone, seuls le num&eacute;ro de l&apos;agence et l&apos;agence
+            concern&eacute;e.
+          </p>
+          <p className="text-gray-300 text-sm leading-relaxed mb-4">
+            Ces services sont fournis par Google Ireland Limited (Gordon House, Barrow
+            Street, Dublin 4, Irlande). Les donn&eacute;es peuvent &ecirc;tre transf&eacute;r&eacute;es vers
+            les &Eacute;tats-Unis, dans le cadre du Data Privacy Framework UE&ndash;&Eacute;tats-Unis.
+            Pour en savoir plus&nbsp;:{' '}
+            <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">r&egrave;gles de confidentialit&eacute; de Google</a>.
+          </p>
+          <p className="text-gray-300 text-sm leading-relaxed">
+            Votre choix est conserv&eacute; 6 mois, puis vous est redemand&eacute;. Vous pouvez le
+            modifier ou retirer votre consentement &agrave; tout moment, aussi simplement que
+            vous l&apos;avez donn&eacute;
+            {getGtmId() ? (
+              <>
+                {' '}:{' '}
+                <CookieSettingsLink className="text-blue-400 hover:underline bg-transparent border-none p-0 cursor-pointer" />.
+              </>
+            ) : (
+              <>, via le lien &laquo;&nbsp;G&eacute;rer mes cookies&nbsp;&raquo; en pied de page.</>
+            )}
           </p>
         </section>
 
