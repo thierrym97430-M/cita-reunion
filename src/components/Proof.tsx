@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import {
   motion,
   useScroll,
@@ -10,6 +9,7 @@ import {
 } from "framer-motion";
 import { Reveal } from "@/lib/motion";
 import PhotoCarousel from "./PhotoCarousel";
+import MarquageCertification from "./MarquageCertification";
 
 const statBlocks = [
   {
@@ -28,20 +28,10 @@ const statBlocks = [
   },
   {
     big: null,
-    bigCustom: (
-      // Marque de certification : reproduite telle quelle, sur fond blanc,
-      // sans recoloration (règles d'usage de la marque APSAD).
-      <div className="bg-white rounded-lg px-2.5 py-2 shrink-0">
-        <Image
-          src="/images/logo-nf-service-apsad.png"
-          alt="NF Service et APSAD"
-          width={142}
-          height={38}
-        />
-      </div>
-    ),
-    title: "Vidéosurveillance certifiée",
-    sub: "Certificat NF Service et APSAD n° 274/25/367-82, délivré par AFNOR Certification et CNPP Cert. à CITA Réunion (Saint-Denis). Référentiel NF 367 – I80, consultable sur cnpp.com.",
+    title: "Vidéosurveillance certifiée NF Service & APSAD",
+    sub: "",
+    // Marquage complet imposé par la charte des marques sur le site du titulaire.
+    custom: <MarquageCertification sombre />,
   },
 ];
 
@@ -120,21 +110,21 @@ export default function Proof() {
               {statBlocks.map((s, i) => (
                 <Reveal key={s.title} delay={i * 0.08}>
                   <div className="flex items-center gap-5 px-[22px] py-5 bg-white/[.05] border border-white/[.08] rounded-[14px] transition-colors hover:bg-white/[.08]">
-                    {s.bigCustom ? (
-                      s.bigCustom
-                    ) : (
-                      <div className="font-heading text-[42px] font-extrabold text-white leading-none tracking-[-1px] shrink-0 min-w-[95px]">
-                        {s.big}
-                      </div>
+                    {s.custom ?? (
+                      <>
+                        <div className="font-heading text-[42px] font-extrabold text-white leading-none tracking-[-1px] shrink-0 min-w-[95px]">
+                          {s.big}
+                        </div>
+                        <div>
+                          <div className="font-heading text-sm font-bold text-white mb-1">
+                            {s.title}
+                          </div>
+                          <div className="text-xs text-white/[.38] leading-[1.6]">
+                            {s.sub}
+                          </div>
+                        </div>
+                      </>
                     )}
-                    <div>
-                      <div className="font-heading text-sm font-bold text-white mb-1">
-                        {s.title}
-                      </div>
-                      <div className="text-xs text-white/[.38] leading-[1.6]">
-                        {s.sub}
-                      </div>
-                    </div>
                   </div>
                 </Reveal>
               ))}
