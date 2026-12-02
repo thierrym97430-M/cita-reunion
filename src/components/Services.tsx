@@ -8,13 +8,13 @@ import VanillaTilt from "vanilla-tilt";
 const services = [
   {
     name: "Système d'alarme intrusion",
-    desc: "Jusqu'à 15 secteurs programmables. Centrale dernière génération. Communication immédiate vers notre centre. Conforme APSAD R82.",
+    desc: "Jusqu'à 15 secteurs programmables. Centrale dernière génération. Communication immédiate vers notre centre.",
     image: "/images/alarme-vesta.png",
     imageAlt: "Gamme de centrales d'alarme Vesta",
   },
   {
     name: "Vidéoprotection HD",
-    desc: "Caméras HD fixes, motorisées et dôme 360°. Accès temps réel sur smartphone. Sauvegarde 30 jours. Multi-sites centralisé.",
+    desc: "Caméras HD fixes, motorisées et dôme 360°. Accès temps réel sur smartphone. Sauvegarde 30 jours. Multi-sites centralisé. Service certifié NF Service & APSAD.",
     image: "/images/video-dahua.png",
     imageAlt: "Gamme de caméras et enregistreurs Dahua",
   },
