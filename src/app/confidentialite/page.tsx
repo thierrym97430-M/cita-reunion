@@ -186,7 +186,7 @@ export default function Confidentialite() {
             Nous mettons en &oelig;uvre les mesures techniques et organisationnelles
             appropri&eacute;es pour prot&eacute;ger vos donn&eacute;es contre toute perte, acc&egrave;s non
             autoris&eacute; ou divulgation : chiffrement HTTPS, h&eacute;bergement sur
-            l&apos;infrastructure s&eacute;curis&eacute;e de Vercel Inc., acc&egrave;s restreint aux donn&eacute;es.
+            un serveur situ&eacute; en France (Hostinger International Limited), acc&egrave;s restreint aux donn&eacute;es.
           </p>
         </section>
 
