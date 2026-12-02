@@ -17,7 +17,9 @@ export function getGtmId(): string | undefined {
 /* ── Consentement ─────────────────────────────────────────── */
 
 export const CONSENT_STORAGE_KEY = "cita-consent";
-export const CONSENT_VERSION = 1;
+// v2 : ajout de Meta aux destinataires de la finalité « Publicité » — un accord
+// donné pour Google seul ne vaut pas pour Meta, le choix est redemandé.
+export const CONSENT_VERSION = 2;
 /** Durée de validité du choix : 6 mois (recommandation CNIL). */
 export const CONSENT_MAX_AGE_MS = 182 * 24 * 60 * 60 * 1000;
 /** Événement DOM qui rouvre le bandeau (lien « Gérer mes cookies »). */

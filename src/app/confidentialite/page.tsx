@@ -197,7 +197,7 @@ export default function Confidentialite() {
           </h2>
           <p className="text-gray-300 text-sm leading-relaxed mb-4">
             Avec votre accord, ce site utilise des cookies et traceurs d&eacute;pos&eacute;s par
-            Google, charg&eacute;s au moyen de Google Tag Manager. Aucun de ces cookies n&apos;est
+            Google et par Meta, charg&eacute;s au moyen de Google Tag Manager. Aucun de ces cookies n&apos;est
             d&eacute;pos&eacute; tant que vous n&apos;avez pas accept&eacute; la finalit&eacute; correspondante
             (Google Consent Mode v2&nbsp;: tout est refus&eacute; par d&eacute;faut).
           </p>
@@ -214,6 +214,7 @@ export default function Confidentialite() {
                 {[
                   ['Google Analytics', 'Mesure d\'audience : pages consultées, parcours, origine des visites, demandes de devis et clics sur nos numéros de téléphone', 'Consentement'],
                   ['Google Ads',       'Mesure de l\'efficacité de nos campagnes publicitaires et, le cas échéant, annonces personnalisées', 'Consentement'],
+                  ['Pixel Meta',       'Mesure de l\'efficacité de nos campagnes publicitaires sur Facebook et Instagram et, le cas échéant, annonces personnalisées : pages consultées, demandes de devis et clics sur nos numéros de téléphone', 'Consentement'],
                   ['Choix cookies',    'Mémorisation de votre choix dans votre navigateur (stockage local, 6 mois)', 'Strictement nécessaire'],
                 ].map(([service, finalite, base], i) => (
                   <tr key={i} className="border-b border-white/[.05] last:border-0">
@@ -230,7 +231,11 @@ export default function Confidentialite() {
             d&apos;identit&eacute;&nbsp;: lors d&apos;une demande de devis, seuls le type de projet et le
             territoire (La R&eacute;union ou Mayotte) sont communiqu&eacute;s&nbsp;; lors d&apos;un clic
             sur un num&eacute;ro de t&eacute;l&eacute;phone, seuls le num&eacute;ro de l&apos;agence et l&apos;agence
-            concern&eacute;e.
+            concern&eacute;e. Meta re&ccedil;oit uniquement le fait qu&apos;une page a &eacute;t&eacute;
+            consult&eacute;e, qu&apos;une demande de devis a &eacute;t&eacute; envoy&eacute;e ou qu&apos;un num&eacute;ro
+            a &eacute;t&eacute; cliqu&eacute;, sans le contenu du formulaire. Comme tout traceur de ce type,
+            le pixel transmet aussi des donn&eacute;es techniques (adresse IP, navigateur,
+            identifiants de cookies Meta).
           </p>
           <p className="text-gray-300 text-sm leading-relaxed mb-4">
             Ces services sont fournis par Google Ireland Limited (Gordon House, Barrow
@@ -238,6 +243,13 @@ export default function Confidentialite() {
             les &Eacute;tats-Unis, dans le cadre du Data Privacy Framework UE&ndash;&Eacute;tats-Unis.
             Pour en savoir plus&nbsp;:{' '}
             <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">r&egrave;gles de confidentialit&eacute; de Google</a>.
+          </p>
+          <p className="text-gray-300 text-sm leading-relaxed mb-4">
+            Le pixel Meta est fourni par Meta Platforms Ireland Limited (Merrion Road,
+            Dublin 4, D04 X2K5, Irlande). Les donn&eacute;es peuvent &ecirc;tre transf&eacute;r&eacute;es vers
+            les &Eacute;tats-Unis, dans le cadre du Data Privacy Framework UE&ndash;&Eacute;tats-Unis.
+            Pour en savoir plus&nbsp;:{' '}
+            <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">politique de confidentialit&eacute; de Meta</a>.
           </p>
           <p className="text-gray-300 text-sm leading-relaxed">
             Votre choix est conserv&eacute; 6 mois, puis vous est redemand&eacute;. Vous pouvez le
