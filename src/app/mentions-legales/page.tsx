@@ -4,7 +4,9 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Mentions légales',
   description: 'Mentions légales du site CITA La Réunion — SCITA.',
-  robots: { index: false, follow: false },
+  // follow: true pour que les robots suivent le lien de retour vers l'accueil.
+  robots: { index: false, follow: true },
+  alternates: { canonical: '/mentions-legales' },
 }
 
 export default function MentionsLegales() {

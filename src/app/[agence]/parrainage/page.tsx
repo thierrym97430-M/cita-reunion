@@ -10,6 +10,7 @@ import ParrainageFaq from "@/components/parrainage/ParrainageFaq";
 import { faqParrainage } from "@/lib/parrainage";
 import { getAgence, tousLesSlugs } from "@/lib/agences";
 import { getCommerciaux } from "@/lib/commerciaux";
+import { SITE_URL } from "@/lib/site";
 
 /** Les cinq pages sont connues à la compilation. */
 export function generateStaticParams() {
@@ -19,9 +20,6 @@ export function generateStaticParams() {
 /** Un slug hors liste est une 404, pas une page vide. */
 export const dynamicParams = false;
 
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://citagroupe.re"
-).replace(/\/+$/, "");
 
 type Props = { params: Promise<{ agence: string }> };
 
@@ -51,6 +49,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: agence.nomComplet,
       title: titre,
       description: `Recommandez CITA à un proche : vous gagnez 2 mois offerts, il reçoit 1 mois offert.`,
+      // Un openGraph défini ici remplace celui du layout : l'image doit être redonnée.
+      images: [
+        {
+          url: "/images/og-cita-reunion.jpg",
+          width: 1200,
+          height: 630,
+          alt: `${agence.nomComplet} — parrainage`,
+        },
+      ],
     },
     alternates: { canonical: url },
   };

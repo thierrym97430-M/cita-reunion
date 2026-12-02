@@ -7,6 +7,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import CookieBanner from "@/components/CookieBanner";
 import PhoneClickTracker from "@/components/PhoneClickTracker";
 import { consentDefaultScript, getGtmId } from "@/lib/tracking";
+import { SITE_URL } from "@/lib/site";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -21,14 +22,17 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  // Sans cette base, les images de partage sortent en http://localhost:3000.
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'CITA La Réunion | Alarme, Vidéosurveillance & Télésurveillance 974',
     template: '%s | CITA La Réunion',
   },
+  // Moins de 160 caractères : au-delà, Google coupe le texte dans ses résultats.
   description:
-    'CITA La Réunion — Expert en alarme, vidéosurveillance et télésurveillance 24h/24 ' +
-    'pour particuliers et professionnels de toute l\'île. 2 agences : Saint-Denis & Le Tampon. ' +
-    'Certifié APSAD R82. Devis gratuit. ☎ 02 62 94 80 21',
+    'Alarme, vidéosurveillance et télésurveillance 24h/24 à La Réunion, ' +
+    'particuliers et pros. Agences à Saint-Denis et au Tampon. ' +
+    'Devis gratuit : 02 62 94 80 21.',
   keywords: [
     'alarme La Réunion',
     'vidéosurveillance Réunion',
@@ -84,8 +88,9 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://citagroupe.re',
+    canonical: '/',
   },
+  manifest: '/manifest.webmanifest',
 };
 
 // JSON-LD structured data (static, no user input — safe for dangerouslySetInnerHTML)
