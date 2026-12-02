@@ -61,9 +61,10 @@ export default function MentionsLegales() {
             H&eacute;bergement
           </h2>
           <div className="bg-white/[.03] border border-white/[.08] rounded-xl p-6 text-sm text-gray-300 space-y-2">
-            <p><span className="text-white font-semibold">H&eacute;bergeur :</span> Vercel Inc.</p>
-            <p><span className="text-white font-semibold">Adresse :</span> 440 N Barranca Ave #4133, Covina, CA 91723, &Eacute;tats-Unis</p>
-            <p><span className="text-white font-semibold">Site web :</span>{' '}<a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">vercel.com</a></p>
+            <p><span className="text-white font-semibold">H&eacute;bergeur :</span> Hostinger International Limited</p>
+            <p><span className="text-white font-semibold">Adresse :</span> 61 Lordou Vironos Street, 6023 Larnaca, Chypre</p>
+            <p><span className="text-white font-semibold">Localisation du serveur :</span> Paris, France</p>
+            <p><span className="text-white font-semibold">Site web :</span>{' '}<a href="https://www.hostinger.com/fr" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">hostinger.com</a></p>
           </div>
         </section>
 
