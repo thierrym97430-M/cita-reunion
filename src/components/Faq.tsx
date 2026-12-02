@@ -114,7 +114,10 @@ export default function Faq() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" as const }}
+                        transition={{
+                          duration: 0.3,
+                          ease: "easeInOut" as const,
+                        }}
                         className="overflow-hidden"
                       >
                         <div className="mx-[22px] mb-[18px] pt-3.5 border-t border-g100 text-[13px] text-g700 leading-[1.75]">
@@ -125,17 +128,21 @@ export default function Faq() {
                               </p>
                               <ul className="list-none space-y-2">
                                 <li>
-                                  <strong>Alarme radio (particuliers, petits locaux)</strong>{" "}
+                                  <strong>
+                                    Alarme radio (particuliers, petits locaux)
+                                  </strong>{" "}
                                   : environ une demi-journée. Idéal pour les
                                   maisons individuelles et appartements.
                                 </li>
                                 <li>
                                   <strong>
-                                    Alarme filaire (commerces, surfaces professionnelles)
+                                    Alarme filaire (commerces, surfaces
+                                    professionnelles)
                                   </strong>{" "}
                                   : 2 à 3 jours selon la superficie et la
-                                  complexité du site. Utilisé pour les commerces,
-                                  entrepôts et bâtiments professionnels.
+                                  complexité du site. Utilisé pour les
+                                  commerces, entrepôts et bâtiments
+                                  professionnels.
                                 </li>
                                 <li>
                                   <strong>
@@ -149,7 +156,8 @@ export default function Faq() {
                               <p className="mt-3 text-g400 text-[12px]">
                                 Pour les projets plus importants (multi-sites,
                                 ERP, industrie), un audit préalable permet de
-                                définir précisément le planning d&apos;installation.
+                                définir précisément le planning
+                                d&apos;installation.
                               </p>
                             </div>
                           ) : (
@@ -157,13 +165,42 @@ export default function Faq() {
                               {f.a}
                               {f.hasCert && (
                                 <div className="mt-4">
+                                  <div className="mb-4 flex flex-wrap items-center gap-4">
+                                    <Image
+                                      src="/images/logo-nf-service-apsad.png"
+                                      alt="NF Service et APSAD"
+                                      width={142}
+                                      height={38}
+                                      className="bg-white"
+                                    />
+                                    <p className="text-g400 text-[12px] leading-[1.6] max-w-[420px]">
+                                      Certificat n° 274/25/367-82, service
+                                      d&apos;installation et de maintenance de
+                                      systèmes de vidéosurveillance, délivré par
+                                      AFNOR Certification et CNPP Cert. à CITA
+                                      Réunion (Saint-Denis). Référentiel NF 367
+                                      – I80, consultable sur{" "}
+                                      <a
+                                        href="https://www.cnpp.com"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="underline"
+                                      >
+                                        cnpp.com
+                                      </a>
+                                      .
+                                    </p>
+                                  </div>
                                   <button
                                     onClick={() => setLightboxOpen(true)}
                                     className="inline-flex items-center gap-2 text-red font-heading text-xs font-bold no-underline bg-transparent border-0 cursor-pointer p-0"
                                   >
                                     📄 Voir notre certification R82 →
                                   </button>
-                                  <div className="mt-3 rounded-xl overflow-hidden border border-g100 w-fit cursor-pointer" onClick={() => setLightboxOpen(true)}>
+                                  <div
+                                    className="mt-3 rounded-xl overflow-hidden border border-g100 w-fit cursor-pointer"
+                                    onClick={() => setLightboxOpen(true)}
+                                  >
                                     <Image
                                       src="/images/certification-r82.png"
                                       alt="Certification APSAD R82 CITA La Réunion"

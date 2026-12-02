@@ -1,7 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
 import { Reveal } from "@/lib/motion";
 import PhotoCarousel from "./PhotoCarousel";
 
@@ -23,21 +29,26 @@ const statBlocks = [
   {
     big: null,
     bigCustom: (
-      <div className="font-heading text-[26px] font-extrabold text-white leading-[1.2] min-w-[95px] shrink-0">
-        APSAD
-        <br />
-        <span className="text-red text-lg">R82</span>
+      // Marque de certification : reproduite telle quelle, sur fond blanc,
+      // sans recoloration (règles d'usage de la marque APSAD).
+      <div className="bg-white rounded-lg px-2.5 py-2 shrink-0">
+        <Image
+          src="/images/logo-nf-service-apsad.png"
+          alt="NF Service et APSAD"
+          width={142}
+          height={38}
+        />
       </div>
     ),
-    title: "Certifications reconnues",
-    sub: "Installations conformes. Certificat remis à l'issue des travaux. Accepté par toutes les assurances.",
+    title: "Vidéosurveillance certifiée",
+    sub: "Certificat NF Service et APSAD n° 274/25/367-82, délivré par AFNOR Certification et CNPP Cert. à CITA Réunion (Saint-Denis). Référentiel NF 367 – I80, consultable sur cnpp.com.",
   },
 ];
 
 const testimonials = [
   {
     featured: true,
-    text: "\"Installation rapide et très professionnelle. Le technicien a pris le temps d'expliquer chaque composant. Je pars en déplacement serein. Je recommande vivement CITA Réunion.\"",
+    text: '"Installation rapide et très professionnelle. Le technicien a pris le temps d\'expliquer chaque composant. Je pars en déplacement serein. Je recommande vivement CITA Réunion."',
     initials: "JF",
     name: "Jean-François M.",
     role: "Particulier · Saint-Denis",
@@ -51,7 +62,7 @@ const testimonials = [
   },
   {
     featured: false,
-    text: "\"Nos 4 commerces sont équipés en vidéoprotection CITA. Suivi commercial sérieux, installation soignée, SAV au top. Rapport qualité-prix excellent.\"",
+    text: '"Nos 4 commerces sont équipés en vidéoprotection CITA. Suivi commercial sérieux, installation soignée, SAV au top. Rapport qualité-prix excellent."',
     initials: "RC",
     name: "Régis C.",
     role: "Commerces · Le Port",
@@ -101,8 +112,9 @@ export default function Proof() {
             <p className="text-[15px] text-white/40 leading-[1.75] mb-10 max-w-[440px]">
               CITA La Réunion est l&apos;agence locale du Groupe CITA, leader de
               la sécurité privée dans les DOM depuis 1988. Avec deux agences —
-              l&apos;une à Saint-Denis au Chaudron, l&apos;autre au Tampon — nous
-              sommes au plus près de chaque client, du Nord au Sud de l&apos;île.
+              l&apos;une à Saint-Denis au Chaudron, l&apos;autre au Tampon —
+              nous sommes au plus près de chaque client, du Nord au Sud de
+              l&apos;île.
             </p>
             <div className="flex flex-col gap-4">
               {statBlocks.map((s, i) => (
