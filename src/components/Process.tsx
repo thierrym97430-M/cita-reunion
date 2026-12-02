@@ -17,8 +17,8 @@ const steps = [
   },
   {
     num: "03",
-    title: "Installation certifiée",
-    desc: "Pose par nos techniciens certifiés, conforme à la norme APSAD R82.",
+    title: "Installation professionnelle",
+    desc: "Pose par nos techniciens. En vidéosurveillance, service certifié NF Service & APSAD.",
   },
   {
     num: "04",

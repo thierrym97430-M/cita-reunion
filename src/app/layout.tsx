@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     description:
       'Expert en sécurité à La Réunion depuis 1988. Alarme, vidéosurveillance, ' +
       'télésurveillance 24h/24. 2 agences : Saint-Denis & Le Tampon. ' +
-      'Certifié APSAD. Devis gratuit.',
+      'Vidéosurveillance certifiée NF Service & APSAD. Devis gratuit.',
     images: [
       {
         url: '/images/og-cita-reunion.jpg',

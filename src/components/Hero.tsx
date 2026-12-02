@@ -152,7 +152,7 @@ export default function Hero({ particleNetwork, heroDevices }: HeroProps) {
               </div>
               <div className="flex gap-1.5 flex-wrap justify-end max-md:justify-start">
                 {[
-                  "✓ Certifié APSAD",
+                  "✓ Vidéo certifiée NF Service & APSAD",
                   "✓ Intervention 24/7",
                   "✓ Depuis 1988",
                   "✓ Île entière couverte",
