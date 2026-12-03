@@ -84,7 +84,7 @@ export const AGENCES: readonly Agence[] = [
       {
         libelle: "Agence Sud",
         ville: "Le Tampon",
-        rue: "64E Chemin 9",
+        rue: "64E Chemin Neuf",
         codePostalVille: "97430 Le Tampon",
         telephone: "02 62 02 03 03",
         telHref: "0262020303",

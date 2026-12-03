@@ -112,7 +112,7 @@ export default function Contact() {
                     Le Tampon
                   </div>
                   <div className="text-[11px] text-g400 leading-[1.6] mb-3">
-                    64E Chemin 9
+                    64E Chemin Neuf
                     <br />
                     97430 Le Tampon
                   </div>
