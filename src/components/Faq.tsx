@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "Comment fonctionne la télésurveillance 24h/24 ?",
-    a: "En cas de déclenchement, votre système envoie une alerte instantanée à notre centre de télésurveillance — situé ici, à La Réunion. Ce sont des opérateurs réunionnais, qui connaissent le territoire, qui analysent chaque événement en temps réel. Selon vos consignes, ils contactent les secours, nos agents d'intervention ou vous alertent directement. Pas de centre délocalisé : votre sécurité est gérée au plus près, par des gens qui connaissent l'île.",
+    a: "En cas de déclenchement, votre système envoie une alerte instantanée à notre centre de télésurveillance — situé ici, à La Réunion. Ce sont des opérateurs réunionnais, qui connaissent le territoire, qui analysent chaque événement en temps réel. Selon vos consignes, ils contactent les secours, nos agents d'intervention ou vous alertent directement. Pas de centre délocalisé : votre sécurité est gérée au plus près, par des gens qui connaissent l'île. Notre centre de télésurveillance est certifié APSAD type P5 : cette certification de service, délivrée par CNPP Cert. (www.cnpp.com) selon le référentiel APSAD I31 et la règle APSAD R31, porte sur la mise à disposition en continu des moyens de surveillance, le traitement des alarmes, la protection et la confidentialité des informations, et le personnel.",
   },
   {
     q: "Puis-je accéder à mes caméras depuis mon smartphone ?",

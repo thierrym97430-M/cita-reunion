@@ -148,7 +148,7 @@ const jsonLd = JSON.stringify({
       telephone: '+262262020303',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '64E Chemin 9',
+        streetAddress: '64E Chemin Neuf',
         addressLocality: 'Le Tampon',
         postalCode: '97430',
         addressRegion: 'La Réunion',
