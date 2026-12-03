@@ -23,8 +23,8 @@ const statBlocks = [
   },
   {
     big: "24/7",
-    title: "Centre de télésurveillance certifié APSAD P5",
-    sub: "Opérateurs disponibles 365j/an. Levée de doute en quelques secondes. Certification APSAD de service, type P5, délivrée par CNPP Cert. – www.cnpp.com (référentiel APSAD I31, règle R31).",
+    title: "Télésurveillance par ABPS, station certifiée APSAD P5",
+    sub: "Opérateurs disponibles 365j/an. Levée de doute en quelques secondes. Certification APSAD de service, type P5, dont ABPS (Bourbon Protection Sécurité), centre de télésurveillance de CITA, est titulaire. Délivrée par CNPP Cert. – www.cnpp.com (référentiel APSAD I31, règle R31).",
   },
   {
     big: null,
