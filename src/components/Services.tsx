@@ -20,7 +20,7 @@ const services = [
   },
   {
     name: "Télésurveillance 24h/24",
-    desc: "Centre de supervision permanent : ABPS (Bourbon Protection Sécurité), station certifiée APSAD type P5. Levée de doute immédiate. Photos automatiques en cas d'intrusion.",
+    desc: "Centre de supervision permanent : BPS (Bourbon Protection Sécurité), station certifiée APSAD type P5. Levée de doute immédiate. Photos automatiques en cas d'intrusion.",
     image: "/images/telesurveillance.webp",
     imageAlt: "Centre de télésurveillance — opérateur devant les écrans de surveillance",
   },
