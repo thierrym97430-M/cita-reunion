@@ -115,7 +115,7 @@ export default function Hero({ particleNetwork, heroDevices }: HeroProps) {
 
           {/* H1 */}
           <h1 className="font-heading font-extrabold text-[clamp(52px,7.5vw,96px)] leading-[.95] tracking-[-2px] text-white mb-9">
-            <span className="hero-line-1 block">Votre sécurité.</span>
+            <span className="hero-line-1 block">Notre proximité.</span>
             <span
               className="hero-line-2 block"
               style={{
@@ -123,7 +123,7 @@ export default function Hero({ particleNetwork, heroDevices }: HeroProps) {
                 WebkitTextStroke: "1.5px rgba(255,255,255,.2)",
               }}
             >
-              Notre priorité.
+              Votre sécurité.
             </span>
             <span className="hero-line-3 block text-red">Depuis 1988.</span>
           </h1>

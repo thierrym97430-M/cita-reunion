@@ -49,7 +49,7 @@ export function useHeroAnimation() {
       ease: 'back.out(2.5)',
     }, 0.0)
 
-    // ── Ligne 1 — "Votre sécurité." ──
+    // ── Ligne 1 — "Notre proximité." ──
     tl.to('.hero-line-1', {
       opacity: 1,
       y: 0,
@@ -58,7 +58,7 @@ export function useHeroAnimation() {
       ease: 'power4.out',
     }, 0.2)
 
-    // ── Ligne 2 — "Notre priorité." (grisée/fantôme) ──
+    // ── Ligne 2 — "Votre sécurité." (grisée/fantôme) ──
     tl.to('.hero-line-2', {
       opacity: 1,
       y: 0,
